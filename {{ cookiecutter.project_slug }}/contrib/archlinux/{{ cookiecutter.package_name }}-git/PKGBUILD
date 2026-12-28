@@ -9,6 +9,7 @@ url='https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.packa
 license=('{{ cookiecutter.spdx_license }}')
 depends=('bash')
 makedepends=('git' 'python-myst-parser' 'python-sphinx')
+checkdepends=('bats' 'bats-assert' 'bats-support')
 provides=('{{ cookiecutter.package_name }}')
 conflicts=('{{ cookiecutter.package_name }}')
 options=('!strip')
@@ -45,6 +46,12 @@ build() {
   cd "${srcdir}/${pkgname}"
   echo >&2 'Generating man page'
   sphinx-build -aqEW -b man doc/sphinx build/man
+}
+
+check() {
+  cd "${srcdir}/${pkgname}"
+  echo >&2 'Running the test suite'
+  bats tests/
 }
 
 package() {
